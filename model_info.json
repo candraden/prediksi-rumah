@@ -1,0 +1,48 @@
+{
+  "model_terbaik": "LinearRegression",
+  "metrik": {
+    "mae": 973663901.7691615,
+    "rmse": 2337702927.84203,
+    "r2": 0.7875754304741254,
+    "error_persen_median": 0.19629319684434013
+  },
+  "perbandingan": {
+    "LinearRegression": {
+      "mae": 973663901.7691615,
+      "rmse": 2337702927.84203,
+      "r2": 0.7875754304741254,
+      "error_persen_median": 0.19629319684434013
+    },
+    "RandomForest": {
+      "mae": 999398035.7577047,
+      "rmse": 2519188168.4969025,
+      "r2": 0.7533123992066937,
+      "error_persen_median": 0.1767630174951129
+    },
+    "GradientBoosting": {
+      "mae": 1012703293.9015366,
+      "rmse": 2555065837.088763,
+      "r2": 0.7462358338435099,
+      "error_persen_median": 0.1882923141726628
+    }
+  },
+  "daftar_lokasi": [
+    "Bekasi",
+    "Bogor",
+    "Depok",
+    "Jakarta Barat",
+    "Jakarta Pusat",
+    "Jakarta Selatan",
+    "Jakarta Timur",
+    "Jakarta Utara",
+    "Tangerang"
+  ],
+  "jumlah_data": 2424,
+  "fitur": [
+    "luas_tanah",
+    "luas_bangunan",
+    "kamar_tidur",
+    "kamar_mandi",
+    "lokasi"
+  ]
+}

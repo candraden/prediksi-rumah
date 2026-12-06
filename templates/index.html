@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Prediksi Harga Rumah · RumahKu AI{% endblock %}
+{% block page %}prediksi{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Prediksi berbasis machine learning</p>
+  <h1>Estimasi Harga <span class="accent">Rumah</span> Anda</h1>
+  <p class="muted">Masukkan spesifikasi properti untuk mendapat estimasi harga wajar berdasarkan data pasar Jabodetabek.</p>
+</section>
+
+<div class="grid-2">
+  <!-- FORM -->
+  <div class="card">
+    <form id="form-prediksi" novalidate>
+      <div class="row-2">
+        <div class="field">
+          <label for="luas_tanah">Luas Tanah</label>
+          <div class="input-wrap" data-field="luas_tanah">
+            <input type="number" id="luas_tanah" name="luas_tanah" inputmode="decimal" placeholder="120" step="any">
+            <span class="suffix">m²</span>
+          </div>
+          <p class="error-msg" data-error="luas_tanah"></p>
+        </div>
+        <div class="field">
+          <label for="luas_bangunan">Luas Bangunan</label>
+          <div class="input-wrap" data-field="luas_bangunan">
+            <input type="number" id="luas_bangunan" name="luas_bangunan" inputmode="decimal" placeholder="90" step="any">
+            <span class="suffix">m²</span>
+          </div>
+          <p class="error-msg" data-error="luas_bangunan"></p>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Kamar Tidur</label>
+          <div class="input-wrap stepper" data-field="kamar_tidur">
+            <button type="button" class="step-btn" data-target="kamar_tidur" data-delta="-1" aria-label="Kurangi kamar tidur">−</button>
+            <input type="number" id="kamar_tidur" name="kamar_tidur" value="3" readonly>
+            <button type="button" class="step-btn plus" data-target="kamar_tidur" data-delta="1" aria-label="Tambah kamar tidur">+</button>
+          </div>
+          <p class="error-msg" data-error="kamar_tidur"></p>
+        </div>
+        <div class="field">
+          <label>Kamar Mandi</label>
+          <div class="input-wrap stepper" data-field="kamar_mandi">
+            <button type="button" class="step-btn" data-target="kamar_mandi" data-delta="-1" aria-label="Kurangi kamar mandi">−</button>
+            <input type="number" id="kamar_mandi" name="kamar_mandi" value="2" readonly>
+            <button type="button" class="step-btn plus" data-target="kamar_mandi" data-delta="1" aria-label="Tambah kamar mandi">+</button>
+          </div>
+          <p class="error-msg" data-error="kamar_mandi"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="lokasi">Lokasi Properti</label>
+        <div class="input-wrap select-wrap" data-field="lokasi">
+          <svg class="pin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+          <select id="lokasi" name="lokasi">
+            <option value="">Memuat lokasi...</option>
+          </select>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+        </div>
+        <p class="error-msg" data-error="lokasi"></p>
+      </div>
+
+      <div id="model-hint" class="model-hint" hidden>
+        <span id="model-hint-nama"></span>
+        <strong id="model-hint-akurasi"></strong>
+      </div>
+
+      <button type="submit" id="btn-prediksi" class="btn btn-primary btn-block">
+        <span class="btn-label">Prediksi Harga</span>
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        <svg class="spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" stroke-opacity="0.3"></circle><path d="M12 3a9 9 0 0 1 9 9"></path></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- HASIL -->
+  <div id="hasil" aria-live="polite">
+    <div class="card result-empty">
+      <div class="empty-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"></path><path d="M9 14h6"></path></svg>
+      </div>
+      <h3>Hasil estimasi akan muncul di sini</h3>
+      <p class="muted">Isi form di samping lalu tekan Prediksi Harga.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

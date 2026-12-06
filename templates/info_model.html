@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Info Model · RumahKu AI{% endblock %}
+{% block page %}info{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Transparansi model</p>
+  <h1>Info <span class="accent">Model</span></h1>
+  <p class="muted">Ringkasan performa model machine learning yang dipakai untuk memprediksi harga.</p>
+</section>
+
+<div id="info-loading" class="card"><div class="skeleton w60"></div><div style="height:10px"></div><div class="skeleton w100"></div></div>
+
+<div id="info-content" hidden>
+  <!-- Model terpilih + metrik -->
+  <div class="card">
+    <div class="badges">
+      <span class="badge badge-soft">Model Terpilih</span>
+      <span class="badge badge-neutral" id="info-jumlah"></span>
+    </div>
+    <h2 class="model-name" id="info-nama"></h2>
+    <div class="metrics">
+      <div class="metric"><span>R²</span><b id="m-r2"></b><small>Semakin dekat 1, semakin baik</small></div>
+      <div class="metric"><span>MAE</span><b id="m-mae"></b><small>Rata-rata selisih absolut</small></div>
+      <div class="metric"><span>RMSE</span><b id="m-rmse"></b><small>Menghukum selisih besar</small></div>
+      <div class="metric"><span>Error Median</span><b id="m-err"></b><small>Selisih relatif tipikal</small></div>
+    </div>
+  </div>
+
+  <div class="grid-2 section-gap">
+    <!-- Tabel perbandingan -->
+    <div class="card">
+      <h3>Perbandingan Model</h3>
+      <p class="muted">Dievaluasi pada 20% data uji.</p>
+      <div class="table-scroll">
+        <table class="tbl">
+          <thead><tr><th>Model</th><th>R²</th><th>MAE</th><th>RMSE</th><th>Err median</th></tr></thead>
+          <tbody id="info-tabel"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Grafik R2 -->
+    <div class="card chart-card">
+      <div class="chart-head"><h3>Skor R² per Model</h3></div>
+      <div class="chart-box"><canvas id="chart-r2" role="img" aria-label="Grafik skor R2 per model"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Tentang -->
+  <div class="card section-gap">
+    <h3>Tentang Model</h3>
+    <ul class="about">
+      <li><b>Jenis:</b> supervised learning, regresi (target berupa angka harga).</li>
+      <li><b>Fitur:</b> <span id="info-fitur"></span>.</li>
+      <li><b>Data:</b> listing properti Jabodetabek hasil pembersihan (outlier dibuang, lokasi jarang digabung).</li>
+      <li><b>Pembagian data:</b> 80% latih, 20% uji.</li>
+      <li><b>Harga di-log</b> sebelum dilatih supaya sebaran harga yang miring lebih stabil, lalu dikembalikan ke Rupiah saat prediksi.</li>
+      <li><b>Rentang harga</b> di hasil prediksi memakai error median model, jadi hanya perkiraan, bukan harga pasti.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
